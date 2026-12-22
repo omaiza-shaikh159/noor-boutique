@@ -1,18 +1,143 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<title>Noor Boutique - Premium Fashion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#fff5f8}
+.nav{background:white;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;box-shadow:0 2px 15px rgba(0,0,0,.08);z-index:100}
+.logo{font-size:23px;font-weight:900;color:#e91e63}.logo span{color:#111}
+.cartBtn{background:#e91e63;color:white;padding:9px 16px;border-radius:20px;font-weight:bold;font-size:14px;border:none;cursor:pointer}
+.hero{background:linear-gradient(135deg,#e91e63,#ff6b9d);color:white;padding:28px 20px;text-align:center;border-radius:0 0 25px 25px}
+.hero h1{font-size:28px}.hero p{font-size:14px;margin:8px 0 14px;opacity:.9}
+.hero button{background:white;color:#e91e63;border:none;padding:11px 24px;border-radius:25px;font-weight:900}
+.search{padding:14px 16px}.search input{width:100%;padding:14px 18px;border:2px solid #ffe0ec;border-radius:30px;outline:none;font-size:15px}
+.cats{display:flex;gap:9px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}
+.cat{background:white;padding:10px 18px;border-radius:30px;white-space:nowrap;font-weight:700;font-size:14px;border:2px solid #ffe0ec;cursor:pointer}
+.cat.active{background:#e91e63;color:white;border-color:#e91e63}
+.title{padding:5px 18px;display:flex;justify-content:space-between}.title h2{font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 16px}
+.card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.07)}
+.card img{width:100%;height:140px;object-fit:contain;background: white;}
+.card-body{padding:11px}
+.badge{background:#ffe0ec;color:#e91e63;font-size:10px;padding:4px 8px;border-radius:10px;font-weight:bold}
+.card-body h3{font-size:14px;margin:6px 0 2px}.star{color:#ffb400;font-size:12px}
+.old{text-decoration:line-through;color:#aaa;font-size:12px}.new{color:#e91e63;font-weight:900;font-size:16px}
+.add{width:100%;background:#111;color:white;border:none;padding:10px;border-radius:10px;margin-top:8px;font-weight:bold;cursor:pointer}
+.wa{width:100%;background:#25D366;color:white;border:none;padding:9px;border-radius:10px;margin-top:6px;font-weight:bold;cursor:pointer}
+.banner{background:#111;color:white;margin:16px;border-radius:20px;padding:25px;text-align:center}
+.banner h2{color:#ffd700}.banner button{background:#25D366;color:white;border:none;padding:12px 25px;border-radius:25px;font-weight:bold;margin-top:12px}
+.footer{text-align:center;padding:20px;color:#999;font-size:13px}
+/* CART DRAWER */
+.cartBox{display:none;position:fixed;top:0;right:0;bottom:0;width:92%;max-width:380px;background:white;z-index:200;box-shadow:-5px 0 20px rgba(0,0,0,.2);padding:18px;overflow-y:auto}
+.cartBox h2{margin-bottom:12px}
+.cartItem{display:flex;gap:10px;background:#fff5f8;padding:10px;border-radius:14px;margin-bottom:10px;align-items:center}
+.cartItem img{width:55px;height:55px;border-radius:10px;object-fit:cover}
+.cartItem b{font-size:13px}.qtyBtn{background:#e91e63;color:white;border:none;width:24px;height:24px;border-radius:50%;font-weight:bold}
+.del{color:red;background:none;border:none;font-size:18px;cursor:pointer}
+.totalBox{border-top:2px dashed #eee;padding-top:12px;margin-top:10px;font-weight:900;font-size:17px;display:flex;justify-content:space-between}
+.checkout{width:100%;background:#25D366;color:white;border:none;padding:14px;border-radius:12px;font-weight:900;margin-top:12px;font-size:15px}
+.closeBtn{width:100%;background:#eee;border:none;padding:10px;border-radius:10px;margin-top:8px;font-weight:bold}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr;max-width:1100px;margin:auto}.card img{height:280px}.search{max-width:600px;margin:auto}.hero h1{font-size:40px}}
+.slider{position:relative;width:100%;height:340px;overflow:hidden;border-radius:0 0 25px 25px}
+.slide{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;transition:1s;transform:scale(1)}
+.slide.active{opacity:1;animation:zoom 3.5s linear forwards}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.15)}}
+.slider-text{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:white;padding:35px 20px 20px;z-index:2}
+.slider-text h1{font-size:28px}.slider-text p{font-size:14px;margin:6px 0 10px}
+.slider-text button{background:#e91e63;color:white;border:none;padding:11px 24px;border-radius:25px;font-weight:900}
+</style>
 </head>
 <body>
-  <div id="box"> 
-<h1>We are exploing DOM</h1>
-<!-- This is a comeent -->
- <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatem deleniti voluptates odio assumenda culpa cum incidunt, temporibus fuga odit neque velit magni eum quam exercitationem aut itaque dolorum in?</p>
-  </div>  
 
+<div class="nav"><div class="logo">NOOR<span>✦</span> BOUTIQUE</div><button class="cartBtn" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button></div>
 
-    <script src="app.js"></script>
+<div class="slider">
+<img class="slide active" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500">
+<img class="slide" src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500">
+<img class="slide" src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500">
+<div class="slider-text"><h1>Eid Collection 2026 ✨</h1><p>Up To 50% OFF - Free Delivery</p><button onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button></div>
+</div>
+
+<div class="search"><input id="searchInput" oninput="filter()" type="text" placeholder="🔍 Search - Pink Suit, Frock, Lawn..."></div>
+
+<div class="cats">
+<button class="cat active" onclick="setCat('all',this)">✨ All</button>
+<button class="cat" onclick="setCat('lawn',this)">👗 Lawn</button>
+<button class="cat" onclick="setCat('frock',this)">🌸 Frock</button>
+<button class="cat" onclick="setCat('party',this)">💃 Party Wear</button>
+<button class="cat" onclick="setCat('elegant',this)">🤍 Elegant</button>
+</div>
+
+<div class="title"><h2>Trending Now 🔥</h2><span style="color:#e91e63;font-weight:bold" id="countText">6 Products</span></div>
+
+<div class="grid" id="grid"></div>
+
+<div class="banner"><h2>🎁 FREE DELIVERY</h2><p>Rs. 3000 se upar ke order pe delivery FREE hai!</p><button onclick="orderAll()">💬 WhatsApp Pe Order Karo</button></div>
+<div class="footer">Made with ❤️ by Noor Boutique | Karachi, Pakistan</div>
+
+<!-- CART -->
+<div class="cartBox" id="cartBox">
+<h2>🛒 Tumhara Cart</h2>
+<div id="cartItems"></div>
+<div class="totalBox"><span>Total:</span><span id="totalPrice">Rs. 0</span></div>
+<button class="checkout" onclick="orderAll()">✅ WhatsApp Pe Order Karo</button>
+<button class="closeBtn" onclick="closeCart()">Band Karo</button>
+</div>
+
+<script>
+let products=[
+{name:"Pink Lawn Suit",cat:"lawn",price:2999,old:4999,img:"pink jpg.jfif",badge:"BEST SELLER",rate:"★★★★★ (120)"},
+{name:"Green Lawn Suit",cat:"lawn",price:3499,old:5499,img:"green jpg.jfif",badge:"NEW",rate:"★★★★★ (89)"},
+{name:"Pink Party Frock",cat:"frock",price:5999,old:8999,img:"frock jpg.jfif",badge:"HOT 🔥",rate:"★★★★☆ (210)"},
+{name:"Black Party Maxi",cat:"party",price:5999,old:8999,img:"black jpg.jfif",badge:"50% OFF",rate:"★★★★★ (65)"},
+{name:"White Elegant Dress",cat:"elegant",price:3199,old:4500,img:"elegent jpg.jfif",badge:"NEW",rate:"★★★★★ (45)"},
+{name:"Fashion Dress",cat:"elegant",price:3799,old:5000,img:"fashion jpg.jfif",badge:"TRENDING",rate:"★★★★☆ (150)"},
+];
+let cart={};
+let currentCat='all';
+function render(){
+let q=document.getElementById('searchInput').value.toLowerCase();
+let html='';
+let count=0;
+products.forEach((p,idx)=>{
+if(currentCat!=='all' && p.cat!==currentCat) return;
+if(!p.name.toLowerCase().includes(q)) return;
+count++;
+html+=`<div class="card"><img src="${p.img}"><div class="card-body"><span class="badge">${p.badge}</span><h3>${p.name}</h3><div class="star">${p.rate}</div><span class="old">Rs. ${p.old}</span> <span class="new">Rs. ${p.price}</span><button class="add" onclick="add(${idx})">+ ADD TO CART</button><button class="wa" onclick="orderOne(${idx})">💬 WhatsApp Order</button></div></div>`;
+});
+document.getElementById('grid').innerHTML=html||'<p style="padding:20px;text-align:center">Koi product nahi mila 😢</p>';
+document.getElementById('countText').innerText=count+' Products';
+}
+function setCat(c,el){currentCat=c;document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));el.classList.add('active');render();}
+function filter(){render();}
+function add(i){cart[i]=(cart[i]||0)+1;updateCart();alert(products[i].name+' Cart me add ho gaya!');}
+function updateCart(){
+let totalQty=0,total=0,html='';
+for(let i in cart){
+let p=products[i];let qty=cart[i];totalQty+=qty;total+=p.price*qty;
+html+=`<div class="cartItem"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br>Rs. ${p.price} x ${qty} = <b>Rs. ${p.price*qty}</b><br><button class="qtyBtn" onclick="changeQty(${i},-1)">-</button> ${qty} <button class="qtyBtn" onclick="changeQty(${i},1)">+</button></div><button class="del" onclick="removeItem(${i})">✕</button></div>`;
+}
+document.getElementById('cartCount').innerText=totalQty;
+document.getElementById('totalPrice').innerText='Rs. '+total;
+document.getElementById('cartItems').innerHTML=html||'<p>Cart khaali hai, kuch add karo!</p>';
+}
+function changeQty(i,d){cart[i]+=d;if(cart[i]<=0) delete cart[i];updateCart();}
+function removeItem(i){delete cart[i];updateCart();}
+function openCart(){updateCart();document.getElementById('cartBox').style.display='block';}
+function closeCart(){document.getElementById('cartBox').style.display='none';}
+function orderOne(i){let msg=`Assalam-o-Alaikum! Mujhe ${products[i].name} (Rs. ${products[i].price}) order karna hai - Noor Boutique`;window.open('https://wa.me/923001234567?text='+encodeURIComponent(msg));}
+function orderAll(){
+if(Object.keys(cart).length===0){alert('Pehle kuch ADD TO CART karo!');return;}
+let msg='Assalam-o-Alaikum! Mujhe ye order karna hai - Noor Boutique\n\n';let total=0;
+for(let i in cart){let p=products[i];msg+=`• ${p.name} x ${cart[i]} = Rs. ${p.price*cart[i]}\n`;total+=p.price*cart[i];}
+msg+=`\nTotal: Rs. ${total}`;
+window.open('https://wa.me/923001234567?text='+encodeURIComponent(msg));
+}
+let s=0;let slides=document.querySelectorAll('.slide');
+setInterval(()=>{slides[s].classList.remove('active');s=(s+1)%slides.length;slides[s].classList.add('active');},3500);
+render();updateCart();
+</script>
 </body>
-</html>        
+</html>
